@@ -1,0 +1,1310 @@
+/* ==========================================================================
+   Behance Job Alert Pro v1.6.0 - Transparent Frosted Glass Design System
+   Strict Two-Color Palette: Pure Orange (#ff6b00) & Warm Amber (#ffa333)
+   Clean Solid Fills (No Gradients) • True Translucent Acrylic Blur Cards
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: transparent;
+}
+
+body {
+  width: 412px;
+  max-height: 585px;
+  background: rgba(14, 17, 24, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+  font-size: 12.5px;
+  line-height: 1.4;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Sleek Scrollbar */
+body::-webkit-scrollbar,
+.jobs-list::-webkit-scrollbar,
+.tabs-radio-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+body::-webkit-scrollbar-thumb,
+.jobs-list::-webkit-scrollbar-thumb,
+.tabs-radio-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: #ff6b00;
+}
+
+.popup-wrapper {
+  padding: 11px 13px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* ==========================================================================
+   Header Section (Translucent Frosted Acrylic)
+   ========================================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-wordmark {
+  height: 15px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.brand-badge {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #ff7a00, #ff4500);
+  color: #ffffff;
+  padding: 1px 5px;
+  border-radius: 4px;
+  line-height: 1.2;
+  box-shadow: 0 1px 4px rgba(255, 85, 0, 0.4);
+}
+
+.version-tag {
+  font-size: 9.5px;
+  color: #94a3b8;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  padding: 2px 7px;
+  border-radius: 16px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #ffa333;
+  letter-spacing: 0.3px;
+}
+
+.header-status-pill.paused {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff6b00;
+  box-shadow: 0 0 6px #ff6b00;
+}
+
+.header-status-pill.paused .status-dot {
+  background-color: #f87171;
+  box-shadow: 0 0 6px #f87171;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 107, 0, 0.15);
+  color: #ff6b00;
+  border-color: rgba(255, 107, 0, 0.35);
+}
+
+.icon-btn.spinning svg {
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Segmented Navigation Tabs (No Gradients - Solid Clean Orange)
+   ========================================================================== */
+.nav-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.nav-tab svg {
+  opacity: 0.8;
+  transition: opacity 0.18s;
+}
+
+.nav-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Active tab is solid Orange (No Gradient) */
+.nav-tab.active {
+  background: #ff6b00;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.4);
+}
+
+.nav-tab.active svg {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Panel Container & Fade In
+   ========================================================================== */
+.panel-content {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  animation: panelFadeIn 0.18s ease-out;
+}
+
+.panel-content.active {
+  display: flex;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   TRANSPARENT FROSTED GLASS BOXES (.ui-box)
+   Soft, airy, see-through blur with no harsh black fill
+   ========================================================================== */
+.ui-box {
+  background: rgba(255, 255, 255, 0.038);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.22);
+  border-radius: 12px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ui-box:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 107, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 16px rgba(255, 107, 0, 0.07);
+}
+
+.ui-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-box-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-box-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-box-title h3 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.15px;
+  line-height: 1.25;
+}
+
+.ui-box-title p {
+  font-size: 10px;
+  color: #94a3b8;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+/* Unified Orange / Amber Glowing Icon Badges */
+.box-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  color: #ffa333;
+  transition: all 0.2s ease;
+}
+
+.ui-box:hover .box-icon {
+  background: #ff6b00;
+  border-color: #ff6b00;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(255, 107, 0, 0.35);
+}
+
+.box-icon.amber-glow,
+.box-icon.blue-glow,
+.box-icon.cyan-glow,
+.box-icon.green-glow,
+.box-icon.violet-glow,
+.box-icon.purple-glow,
+.box-icon.gray-glow {
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  color: #ffa333;
+}
+
+.section-badge {
+  background: rgba(255, 107, 0, 0.12);
+  color: #ffa333;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.turbo-badge {
+  background: rgba(255, 107, 0, 0.16) !important;
+  color: #ff6b00 !important;
+  border-color: rgba(255, 107, 0, 0.4) !important;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   SOUND STUDIO BOX
+   ========================================================================== */
+.sound-studio-box {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 107, 0, 0.2);
+}
+
+.pill-badge {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 107, 0, 0.15);
+  color: #ffa333;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.pill-badge.muted {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.sound-sub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.sub-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sub-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.4px;
+}
+
+/* Animated Equalizer Visualizer (Orange & Amber bars) */
+.eq-visualizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+  padding: 0 3px;
+}
+
+.eq-bar {
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  transition: height 0.15s ease, background-color 0.15s;
+}
+
+.eq-visualizer.playing .eq-bar:nth-child(1) {
+  animation: eqBounce 0.42s infinite alternate ease-in-out;
+  background: #ff6b00;
+}
+.eq-visualizer.playing .eq-bar:nth-child(2) {
+  animation: eqBounce 0.35s 0.07s infinite alternate ease-in-out;
+  background: #ffa333;
+}
+.eq-visualizer.playing .eq-bar:nth-child(3) {
+  animation: eqBounce 0.48s 0.12s infinite alternate ease-in-out;
+  background: #ff6b00;
+}
+.eq-visualizer.playing .eq-bar:nth-child(4) {
+  animation: eqBounce 0.38s 0.05s infinite alternate ease-in-out;
+  background: #ffa333;
+}
+.eq-visualizer.playing .eq-bar:nth-child(5) {
+  animation: eqBounce 0.44s 0.1s infinite alternate ease-in-out;
+  background: #ff6b00;
+}
+
+@keyframes eqBounce {
+  0% { height: 3px; }
+  100% { height: 13px; }
+}
+
+/* Tone Presets Selector */
+.tone-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.tone-chip {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s;
+  text-align: left;
+}
+
+.tone-chip:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  border-color: rgba(255, 107, 0, 0.25);
+}
+
+.tone-chip.active {
+  background: rgba(255, 107, 0, 0.14);
+  border-color: #ff6b00;
+  color: #ffffff;
+}
+
+.tone-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+  transition: all 0.16s;
+}
+
+.tone-dot.blue,
+.tone-dot.orange {
+  background: #ffa333;
+}
+
+.tone-chip.active .tone-dot {
+  background: #ff6b00;
+  box-shadow: 0 0 5px #ff6b00;
+}
+
+/* Volume Controller (Frosted Acrylic) */
+.volume-container {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.volume-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vol-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.mini-preview-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.16s;
+}
+
+.mini-preview-btn:hover {
+  background: #ff6b00;
+  border-color: #ff6b00;
+}
+
+.vol-badge {
+  font-size: 10px;
+  color: #ffa333;
+  font-weight: 800;
+  background: rgba(255, 107, 0, 0.15);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.slider-track-wrap {
+  width: 100%;
+}
+
+/* Solid Orange Track (No Multi-color Gradient) */
+.volume-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(255, 107, 0, 0.25);
+  outline: none;
+}
+
+.volume-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #ff6b00;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(255, 107, 0, 0.6);
+  transition: transform 0.1s;
+}
+
+.volume-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Quick Volume Buttons */
+.quick-vol-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.vol-quick-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.vol-quick-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.vol-quick-btn.active {
+  background: rgba(255, 107, 0, 0.18);
+  border-color: #ff6b00;
+  color: #ffa333;
+}
+
+/* ==========================================================================
+   Turbo Box
+   ========================================================================== */
+.turbo-box {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 107, 0, 0.2);
+}
+
+.turbo-pill {
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 107, 0, 0.15);
+  color: #ffa333;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.turbo-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0 1px;
+}
+
+.interval-select {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.interval-select:focus {
+  border-color: #ff6b00;
+}
+
+.box-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.micro-badge {
+  font-size: 9px;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.micro-badge.amber {
+  color: #ffa333;
+  background: rgba(255, 107, 0, 0.08);
+  border-color: rgba(255, 107, 0, 0.22);
+}
+
+/* ==========================================================================
+   Radio Tab Selector Cards
+   ========================================================================== */
+.tabs-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 125px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.tab-loading-state,
+.tab-empty-state {
+  padding: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.tab-radio-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tab-radio-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 107, 0, 0.3);
+}
+
+.tab-radio-card.selected {
+  background: rgba(255, 107, 0, 0.12);
+  border-color: #ff6b00;
+}
+
+.tab-radio-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.custom-radio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.tab-radio-card.selected .custom-radio {
+  border-color: #ff6b00;
+  background: #ff6b00;
+}
+
+.custom-radio::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: none;
+}
+
+.tab-radio-card.selected .custom-radio::after {
+  display: block;
+}
+
+.tab-info-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tab-title-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-url-text {
+  font-size: 9.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-radio-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
+.badge-active {
+  background: rgba(255, 107, 0, 0.15);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  color: #ffa333;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.btn-view-tab {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-view-tab:hover {
+  background: #ff6b00;
+  color: #ffffff;
+  border-color: #ff6b00;
+}
+
+/* ==========================================================================
+   Master Radar Status Box
+   ========================================================================== */
+.master-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  padding: 9px 12px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.master-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.radar-box {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-light {
+  width: 9px;
+  height: 9px;
+  background-color: #ff6b00;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff6b00;
+  z-index: 2;
+  transition: background-color 0.3s;
+}
+
+.radar-ping {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 107, 0, 0.35);
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  z-index: 1;
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.master-card.paused .radar-light {
+  background-color: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.master-card.paused .radar-ping {
+  display: none;
+}
+
+.master-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.master-text strong {
+  font-size: 11.5px;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.master-text span {
+  font-size: 9.5px;
+  color: #94a3b8;
+}
+
+.master-switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 20px;
+}
+
+.master-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.master-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255, 255, 255, 0.16);
+  transition: 0.22s ease;
+  border-radius: 20px;
+}
+
+.master-slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.22s ease;
+  border-radius: 50%;
+}
+
+.master-switch input:checked + .master-slider {
+  background-color: #ff6b00;
+}
+
+.master-switch input:checked + .master-slider:before {
+  transform: translateX(18px);
+}
+
+/* ==========================================================================
+   Jobs Feed Box
+   ========================================================================== */
+.feed-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.badge {
+  background: rgba(255, 107, 0, 0.15);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  color: #ffa333;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 155px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 14px 10px;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.empty-icon {
+  font-size: 20px;
+  margin-bottom: 3px;
+}
+
+.empty-state p {
+  font-size: 11px;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.empty-state small {
+  font-size: 9.5px;
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+}
+
+.job-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 8px 10px;
+  transition: all 0.18s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.job-card:hover {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: #ff6b00;
+  transform: translateY(-1px);
+}
+
+.job-card-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.job-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.job-card-budget {
+  color: #ffa333;
+  font-weight: 700;
+}
+
+.action-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+/* ==========================================================================
+   Buttons (Solid Clean Orange - No Gradients)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s;
+  width: 100%;
+}
+
+.btn-primary {
+  background: #ff6b00;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.35);
+}
+
+.btn-primary:hover {
+  background: #ff7d1a;
+  box-shadow: 0 3px 12px rgba(255, 107, 0, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 107, 0, 0.3);
+}
+
+.settings-action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 1px;
+}
+
+/* ==========================================================================
+   Switches & Toggle Controls (Solid Orange)
+   ========================================================================== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255, 255, 255, 0.15);
+  transition: 0.22s ease;
+  border-radius: 18px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 13px;
+  width: 13px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.22s ease;
+  border-radius: 50%;
+}
+
+.switch input:checked + .slider {
+  background-color: #ff6b00;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(15px);
+}
+
+/* ==========================================================================
+   Keyword Filters Box
+   ========================================================================== */
+.filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon svg {
+  position: absolute;
+  left: 9px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.input-with-icon input[type="text"] {
+  padding-left: 28px;
+}
+
+input[type="text"] {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: #ffffff;
+  font-size: 11px;
+  outline: none;
+  transition: all 0.18s;
+}
+
+input[type="text"]:focus {
+  border-color: #ff6b00;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.keyword-chips-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chips-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.4px;
+}
+
+.keyword-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kw-chip {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.kw-chip:hover {
+  background: rgba(255, 107, 0, 0.15);
+  border-color: #ff6b00;
+  color: #ffa333;
+}
+
+.filter-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.feature-tile {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.feature-number {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 107, 0, 0.18);
+  color: #ffa333;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sublink-btn {
+  background: none;
+  border: none;
+  color: #ffa333;
+  font-size: 10px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.sublink-btn:hover {
+  color: #ffaa55;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 10px;
+  text-decoration: underline;
+  transition: color 0.15s;
+}
+
+.link-btn:hover {
+  color: #f87171;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 1px;
+  font-size: 9.5px;
+  color: #64748b;
+}
